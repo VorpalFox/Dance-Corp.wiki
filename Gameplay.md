@@ -2,7 +2,7 @@
 
 ## Judgment and score
 
-Every chart is worth exactly **1,000,000 points**, divided between its taps and holds. Mines never add to the score, but hitting one costs a lot of life.
+Every chart is worth exactly **1,000,000 points**, divided between its taps and holds. A hold head is judged and scored like a tap, then the hold earns the points of its length once held to the end. Mines never add to the score, but hitting one costs a lot of life.
 
 | Judgment | Score of the note | Life |
 |---|:---:|:---:|
