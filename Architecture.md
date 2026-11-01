@@ -16,6 +16,7 @@ flowchart LR
     subgraph Desktop["Tauri shell (Rust)"]
         FS["Local files"]
         RPC["Discord · Steam"]
+        Pads["Gamepads plugged in"]
     end
 
     Fire <--> Firebase[("Firebase<br/>Auth · Firestore · Hosting")]
@@ -29,7 +30,7 @@ The engine follows an **MVC pattern**, with one instance of each part per player
 
 - **Model**: `GameRound` is the main game loop. It judges each arrow, keeps the score, the combo and the life gauge. `ArrowManager` builds the notes from the chart, and `BeatManager` converts time to beats through BPM changes and stops.
 - **View**: `PlayerDisplayComponent` draws the arrows, the bars and the HUD on a canvas.
-- **Controller**: an `IDancePad` implementation, for a gamepad or the keyboard.
+- **Controller**: an `IDancePad` implementation, for a gamepad or the keyboard. A gamepad pad follows its gamepad by id: unplugged, it gives no input; plugged back, it plays again.
 
 A single `GameManager` runs the rounds, and a single `IMusicPlayer` plays the song, from YouTube, SoundCloud or a local file.
 
@@ -45,6 +46,8 @@ Charts are stored in `musics/{id}/notes/{chartName}`, indexed by the `charts` fi
 
 The Tauri shell gives the app access to local song files, and shows the current song in **Discord** Rich Presence and on **Steam**.
 
+It also lists the gamepads plugged in (`gilrs`): the webview only shows a gamepad once one of its buttons is pressed, so the desktop app can already tell a player whether their gamepad is plugged in. The game still reads the inputs through the webview.
+
 ## Project structure
 
 ```
@@ -53,7 +56,7 @@ src/app/
 ├── pages/           Welcome, browse, upload, options, player selection, profile, about
 ├── services/        Firestore, local cache, gamepad, sounds and announcers, presence
 └── shared/          Header, guards, login, grade and radar components, utilities
-src-tauri/           Desktop shell in Rust: local files, Discord, Steam
+src-tauri/           Desktop shell in Rust: local files, Discord, Steam, gamepads plugged in
 website/             Firebase Hosting config, Firestore rules and indexes
 tools/               Maintenance scripts for the database
 Documentation/       Known issues, missing features, changes to verify
