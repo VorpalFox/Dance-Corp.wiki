@@ -46,7 +46,7 @@ Charts are stored in `musics/{id}/notes/{chartName}`, indexed by the `charts` fi
 
 The Tauri shell gives the app access to local song files, and shows the current song in **Discord** Rich Presence and on **Steam**.
 
-It also lists the gamepads plugged in (`gilrs`): the webview only shows a gamepad once one of its buttons is pressed, so the desktop app can already tell a player whether their gamepad is plugged in. The game still reads the inputs through the webview.
+It also lists the gamepads plugged in (`gilrs`): the webview only shows a gamepad once one of its buttons is pressed, so the desktop app can already tell a player whether their gamepad is plugged in. The gamepad lists show these gamepads greyed until a button press, matched to the webview ids by vendor and product ids; a player's gamepad keeps its webview name in both the browser and the desktop app. The game still reads the inputs through the webview.
 
 ## Project structure
 
